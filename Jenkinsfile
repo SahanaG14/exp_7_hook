@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\Users\\Sahana\\AppData\\Local\\Programs\\Python\\Python314;${env.PATH}"
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -31,7 +35,6 @@ pipeline {
         success {
             echo 'Pipeline executed successfully!'
         }
-
         failure {
             echo 'Pipeline failed!'
         }
